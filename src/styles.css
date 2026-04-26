@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e50914;
+  --color-primary-dark: #b20710;
+  --color-primary-light: #ff1a24;
+
+  --color-surface-900: #141414;
+  --color-surface-800: #1f1f1f;
+  --color-surface-700: #2d2d2d;
+  --color-surface-600: #404040;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b3b3b3;
+  --color-text-muted: #737373;
+
+  --font-sans: 'Netflix Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --radius-card: 0.25rem;
+}
+
+/* Light theme overrides — applied when <html class="light"> */
+.light {
+  --color-surface-900: #f0f0f0;
+  --color-surface-800: #ffffff;
+  --color-surface-700: #e4e4e4;
+  --color-surface-600: #d0d0d0;
+  --color-text-primary: #141414;
+  --color-text-secondary: #404040;
+  --color-text-muted: #737373;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-surface-900);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-800);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-600);
+  border-radius: 2px;
+}

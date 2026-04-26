@@ -1,0 +1,129 @@
+@if (isOpen()) {
+  <!-- Backdrop -->
+  <div
+    class="fixed inset-0 z-40 bg-black/30 backdrop-blur-[2px]"
+    (click)="closed.emit()"
+  ></div>
+
+  <!-- Panel -->
+  <div class="fixed top-0 right-0 h-full w-80 z-50 flex flex-col
+              bg-surface-800 border-l border-surface-700 shadow-2xl
+              animate-in slide-in-from-right duration-300">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-surface-700 shrink-0">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 fill-current text-text-secondary" viewBox="0 0 24 24">
+          <path d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04a1 1 0 0 0-.79 1.61z"/>
+        </svg>
+        <h2 class="text-white font-bold text-base">Filtros</h2>
+        @if (activeCount() > 0) {
+          <span class="bg-primary text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+            {{ activeCount() }}
+          </span>
+        }
+      </div>
+      <button (click)="closed.emit()" class="text-text-muted hover:text-white transition-colors p-1">
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable filter sections -->
+    <div class="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-6">
+
+      <!-- Géneros -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">Géneros</h3>
+        <div class="flex flex-wrap gap-2">
+          @for (genre of genreOptions; track genre) {
+            <button
+              (click)="toggleGenre(genre)"
+              [class]="draft().genres.includes(genre)
+                ? 'bg-primary text-white'
+                : 'bg-surface-700 text-text-secondary hover:bg-surface-600 hover:text-white'"
+              class="text-xs px-3 py-1.5 rounded-full transition-colors font-medium"
+            >
+              {{ genre }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Formato -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">Formato</h3>
+        <div class="flex flex-wrap gap-2">
+          @for (opt of formatOptions; track opt.value) {
+            <button
+              (click)="toggleFormat(opt.value)"
+              [class]="draft().formats.includes(opt.value)
+                ? 'bg-primary text-white'
+                : 'bg-surface-700 text-text-secondary hover:bg-surface-600 hover:text-white'"
+              class="text-xs px-3 py-1.5 rounded-full transition-colors font-medium"
+            >
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Estado -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">Estado</h3>
+        <div class="flex flex-wrap gap-2">
+          @for (opt of statusOptions; track opt.value) {
+            <button
+              (click)="toggleStatus(opt.value)"
+              [class]="draft().statuses.includes(opt.value)
+                ? 'bg-primary text-white'
+                : 'bg-surface-700 text-text-secondary hover:bg-surface-600 hover:text-white'"
+              class="text-xs px-3 py-1.5 rounded-full transition-colors font-medium"
+            >
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Puntuación mínima -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-text-muted mb-3">Puntuación mínima</h3>
+        <div class="flex gap-2">
+          @for (opt of scoreOptions; track opt.value) {
+            <button
+              (click)="setScore(opt.value)"
+              [class]="draft().minScore === opt.value
+                ? 'bg-primary text-white'
+                : 'bg-surface-700 text-text-secondary hover:bg-surface-600 hover:text-white'"
+              class="flex-1 text-xs py-1.5 rounded-full transition-colors font-medium"
+            >
+              {{ opt.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer actions -->
+    <div class="px-5 py-4 border-t border-surface-700 flex gap-3 shrink-0">
+      <button
+        (click)="clear()"
+        class="flex-1 py-2.5 rounded-xl text-sm font-semibold text-text-secondary
+               bg-surface-700 hover:bg-surface-600 hover:text-white transition-colors"
+      >
+        Limpiar
+      </button>
+      <button
+        (click)="apply()"
+        class="flex-1 py-2.5 rounded-xl text-sm font-bold text-white
+               bg-primary hover:bg-primary-dark transition-colors"
+      >
+        Aplicar{{ activeCount() > 0 ? ' (' + activeCount() + ')' : '' }}
+      </button>
+    </div>
+
+  </div>
+}

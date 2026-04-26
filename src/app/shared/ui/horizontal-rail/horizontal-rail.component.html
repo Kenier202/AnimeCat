@@ -1,0 +1,26 @@
+<section class="py-6">
+  <h2 class="text-xl font-bold text-(--color-text-primary) mb-4 px-4 sm:px-8">
+    {{ title() }}
+  </h2>
+
+  <!-- overflow-x-auto enables horizontal scroll; scrollbar-width thin keeps it subtle -->
+  <div
+    class="flex gap-3 overflow-x-auto scroll-smooth px-4 sm:px-8 pb-3"
+    style="scrollbar-width: thin;"
+  >
+    @if (isLoading()) {
+      <!-- Skeleton placeholders maintain layout height while data loads -->
+      @for (s of skeletons; track $index) {
+        <app-skeleton-card />
+      }
+    } @else {
+      @for (anime of items(); track anime.id) {
+        <app-anime-card [anime]="anime" (clicked)="onAnimeClick($event)" />
+      }
+
+      @if (items().length === 0) {
+        <p class="text-(--color-text-muted) text-sm py-4">No anime found.</p>
+      }
+    }
+  </div>
+</section>

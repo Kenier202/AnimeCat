@@ -1,0 +1,52 @@
+<article
+  class="group relative shrink-0 w-36 sm:w-44 cursor-pointer"
+  (click)="clicked.emit(anime())"
+>
+  <!-- Cover image container — aspect-[2/3] locks the poster ratio regardless of image size -->
+  <div class="relative overflow-hidden rounded-(--radius-card) bg-(--color-surface-700) aspect-2/3">
+    <img
+      [src]="anime().coverImage"
+      [alt]="anime().title"
+      (error)="onImageError($event)"
+      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+      loading="lazy"
+    />
+
+    <!-- Overlay revealed on hover — shows genre tags and episode count -->
+    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-2">
+      <div class="w-full">
+        <!-- Show at most 2 genres to avoid overflow on narrow cards -->
+        <div class="flex flex-wrap gap-1 mb-1">
+          @for (genre of anime().genres.slice(0, 2); track genre) {
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-(--color-primary)/80 text-white font-medium">
+              {{ genre }}
+            </span>
+          }
+        </div>
+        <p class="text-[11px] text-(--color-text-secondary)">
+          @if (anime().episodes) {
+            {{ anime().episodes }} eps &middot;
+          }
+          {{ anime().format }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Score badge — color-coded by quality tier -->
+    @if (anime().score) {
+      <div class="absolute top-1.5 right-1.5 bg-black/80 rounded px-1.5 py-0.5">
+        <span [ngClass]="scoreColor" class="text-[11px] font-bold">{{ scoreLabel }}</span>
+      </div>
+    }
+  </div>
+
+  <!-- Title and year below the poster -->
+  <div class="mt-2 px-0.5">
+    <p class="text-[13px] font-medium text-(--color-text-primary) leading-tight line-clamp-2 group-hover:text-(--color-primary-light) transition-colors">
+      {{ anime().title }}
+    </p>
+    @if (anime().year) {
+      <p class="text-[11px] text-(--color-text-muted) mt-0.5">{{ anime().year }}</p>
+    }
+  </div>
+</article>

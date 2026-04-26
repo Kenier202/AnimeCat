@@ -1,0 +1,85 @@
+<div class="relative w-full min-h-120 sm:min-h-140 overflow-hidden bg-surface-900">
+
+  <!-- Full background banner — always visible -->
+  <img
+    [src]="anime().bannerImage ?? anime().coverImage"
+    [alt]="anime().title"
+    (error)="onImageError($event)"
+    class="absolute inset-0 w-full h-full object-cover object-top"
+  />
+
+  <!-- Dark overlay so text is readable over the banner -->
+  <div class="absolute inset-0 bg-black/40"></div>
+  <!-- Bottom fade that blends into the page background -->
+  <div class="absolute inset-0 bg-linear-to-t from-surface-900 via-surface-900/10 to-transparent"></div>
+
+  <!-- Content row: cover poster + info side by side, centered vertically -->
+  <div class="relative flex flex-col sm:flex-row items-center gap-8 sm:gap-10 px-6 sm:px-24 pt-24 pb-12">
+
+    <!-- Cover poster -->
+    <div class="shrink-0">
+      <img
+        [src]="anime().coverImage"
+        [alt]="anime().title"
+        (error)="onCoverError($event)"
+        class="w-48 sm:w-56 rounded-xl shadow-2xl object-cover aspect-2/3 ring-2 ring-white/10"
+      />
+    </div>
+
+    <!-- Info -->
+    <div class="flex flex-col gap-3 text-center sm:text-left">
+
+      <span class="inline-block w-fit mx-auto sm:mx-0 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full {{ statusClasses }}">
+        {{ statusLabel }}
+      </span>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+        {{ anime().title }}
+      </h1>
+
+      @if (anime().titleJapanese) {
+        <p class="text-sm text-text-muted -mt-1">{{ anime().titleJapanese }}</p>
+      }
+
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-sm text-text-secondary">
+        @if (anime().score) {
+          <span class="flex items-center gap-1 text-yellow-400 font-bold">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            {{ displayScore }}
+          </span>
+        }
+        @if (anime().year) { <span>{{ anime().year }}</span> }
+        <span>{{ anime().format }}</span>
+        @if (anime().episodes) { <span>{{ anime().episodes }} eps</span> }
+        @if (anime().duration) { <span>{{ anime().duration }} min/ep</span> }
+        @if (anime().studios.length > 0) {
+          <span class="text-white font-medium">{{ anime().studios[0] }}</span>
+        }
+      </div>
+
+      <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+        @for (genre of anime().genres; track genre) {
+          <span class="text-xs px-3 py-1 rounded-full bg-white/10 text-text-secondary hover:bg-primary hover:text-white transition-colors cursor-pointer">
+            {{ genre }}
+          </span>
+        }
+      </div>
+
+      <p class="text-sm text-text-secondary leading-relaxed max-w-2xl line-clamp-4">
+        {{ anime().description }}
+      </p>
+
+      <div class="flex gap-3 justify-center sm:justify-start mt-1">
+        <button class="flex items-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold px-6 py-2.5 rounded-full transition-colors text-sm">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          Start Watching
+        </button>
+        <button class="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-2.5 rounded-full transition-colors text-sm backdrop-blur-sm">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          Watchlist
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

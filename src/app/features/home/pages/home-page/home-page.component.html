@@ -1,0 +1,30 @@
+<!-- Hero slider renders once trending data arrives -->
+@if (store.heroAnimes().length > 0) {
+  <app-hero-banner [animes]="store.heroAnimes()" />
+}
+
+<div class="pt-4">
+  <app-horizontal-rail
+    title="Trending Now"
+    [items]="store.trending()"
+    [isLoading]="store.isLoading()"
+  />
+
+  <app-horizontal-rail
+    title="Most Popular"
+    [items]="store.popular()"
+    [isLoading]="store.isLoading()"
+  />
+
+  <app-horizontal-rail
+    title="Top Rated of All Time"
+    [items]="store.topRated()"
+    [isLoading]="store.isLoading()"
+  />
+
+  <app-horizontal-rail
+    title="This Season"
+    [items]="store.seasonal()"
+    [isLoading]="store.isLoading()"
+  />
+</div>

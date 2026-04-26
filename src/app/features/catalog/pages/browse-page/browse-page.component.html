@@ -1,0 +1,110 @@
+<div class="pt-8 pb-12">
+  <!-- Header + buscador -->
+  <div class="px-4 sm:px-8 mb-8">
+    <h1 class="text-3xl font-black text-white mb-1">Descubrir</h1>
+    <p class="text-text-secondary text-sm mb-6">Explora el catálogo completo de anime</p>
+
+    <!-- Search input + filter button -->
+    <div class="flex items-center gap-3 max-w-xl">
+      <div class="relative flex-1">
+        <svg
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-text-muted fill-current"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+          />
+        </svg>
+        <input
+          type="text"
+          [(ngModel)]="query"
+          (ngModelChange)="onQueryChange($event)"
+          placeholder="Buscar..."
+          class="w-full bg-surface-700 text-white placeholder-text-muted rounded-xl pl-10 pr-10 py-3 text-sm outline-none focus:ring-2 focus:ring-primary transition"
+        />
+        @if (query.length > 0) {
+          <button
+            (click)="query = ''; onQueryChange('')"
+            class="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-white transition-colors"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+              />
+            </svg>
+          </button>
+        }
+      </div>
+
+      <!-- Filter toggle button — red icon always, background highlights when active -->
+      <button
+        (click)="filterOpen.set(true)"
+        [class]="
+          hasActiveFilters
+            ? 'bg-primary/20 hover:bg-primary/30'
+            : 'bg-surface-700 hover:bg-surface-600'
+        "
+        class="shrink-0 w-11 h-11 rounded-xl flex items-center justify-center transition-colors"
+        title="Filtros"
+      >
+        <svg class="w-5 h-5 fill-current text-primary" viewBox="0 0 24 24">
+          <path
+            d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39A.998.998 0 0 0 18.95 4H5.04a1 1 0 0 0-.79 1.61z"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter panel -->
+  <app-filter-panel
+    [isOpen]="filterOpen()"
+    [currentFilters]="activeFilters()"
+    (closed)="filterOpen.set(false)"
+    (applied)="onFiltersApplied($event)"
+  />
+
+  <!-- Resultados (búsqueda, filtros, o ambos) -->
+  @if (showResults) {
+    <div class="px-4 sm:px-8">
+      <h2 class="text-base font-semibold text-text-secondary mb-4">
+        @if (searching()) {
+          Buscando…
+        } @else if (query.trim().length > 0) {
+          {{ results().length }} resultado{{ results().length !== 1 ? 's' : '' }} para "{{ query }}"
+        } @else {
+          {{ results().length }} resultado{{ results().length !== 1 ? 's' : '' }} con los filtros
+          aplicados
+        }
+      </h2>
+
+      @if (searching()) {
+        <div class="flex flex-wrap gap-3">
+          @for (s of skeletons; track $index) {
+            <app-skeleton-card />
+          }
+        </div>
+      } @else if (results().length > 0) {
+        <div class="flex flex-wrap gap-3">
+          @for (anime of results(); track anime.id) {
+            <app-anime-card [anime]="anime" (clicked)="goToDetail($event)" />
+          }
+        </div>
+      } @else {
+        <p class="text-text-muted text-sm py-8 text-center">
+          @if (query.trim().length > 0) {
+            No se encontraron resultados para "{{ query }}"
+          } @else {
+            Ningún anime coincide con los filtros seleccionados
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Catálogo normal cuando no hay búsqueda ni filtros -->
+  } @else {
+    <app-horizontal-rail title="En tendencia" [items]="trending" [isLoading]="loading" />
+    <app-horizontal-rail title="Más populares" [items]="popular" [isLoading]="loading" />
+    <app-horizontal-rail title="Mejor valorados" [items]="topRated" [isLoading]="loading" />
+  }
+</div>

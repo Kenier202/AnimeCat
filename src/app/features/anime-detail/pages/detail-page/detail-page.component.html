@@ -1,0 +1,27 @@
+<!-- Loading state: banner skeleton + episode placeholders -->
+@if (store.isLoading()) {
+  <div class="animate-pulse">
+    <div class="w-full min-h-[420px] bg-(--color-surface-800)"></div>
+    <div class="px-4 sm:px-12 py-8 flex flex-col gap-3">
+      @for (i of [1,2,3,4,5]; track i) {
+        <div class="h-20 bg-(--color-surface-700) rounded-lg"></div>
+      }
+    </div>
+  </div>
+}
+
+<!-- Error state -->
+@if (store.error()) {
+  <div class="flex items-center justify-center min-h-[60vh] text-(--color-text-muted) text-sm">
+    Could not load anime. Please try again.
+  </div>
+}
+
+<!-- Content -->
+@if (store.anime()) {
+  <app-anime-hero [anime]="store.anime()!" />
+
+  <div class="bg-(--color-surface-900)">
+    <app-episodes-list [episodes]="store.episodes()" />
+  </div>
+}
